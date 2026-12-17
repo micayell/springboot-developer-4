@@ -5,6 +5,7 @@ import me.shinsunyoung.springbootdeveloper.domain.Article;
 
 @Getter
 public class ArticleResponse {
+
     private final String title;
     private final String content;
     public ArticleResponse(Article article) {

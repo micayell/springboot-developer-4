@@ -28,6 +28,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 class BlogApiControllerTest {
+
     @Autowired
     protected MockMvc mockMvc;
 
@@ -79,6 +80,7 @@ class BlogApiControllerTest {
         final String url = "/api/articles";
         final String title = "title";
         final String content = "content";
+
         blogRepository.save(Article.builder()
                 .title(title)
                 .content(content)
@@ -99,6 +101,7 @@ class BlogApiControllerTest {
     @DisplayName("findArticle: 블로그 글 조회에 성공한다.")
     @Test
     public void findArticle() throws Exception {
+
         // given
         final String url = "/api/articles/{id}";
         final String title = "title";
@@ -126,6 +129,7 @@ class BlogApiControllerTest {
         final String url = "/api/articles/{id}";
         final String title = "title";
         final String content = "content";
+
         Article savedArticle = blogRepository.save(Article.builder()
                 .title(title)
                 .content(content)

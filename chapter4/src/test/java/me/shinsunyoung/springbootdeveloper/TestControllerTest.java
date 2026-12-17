@@ -28,11 +28,14 @@ class TestControllerTest {
 
     @Autowired
     private MemberRepository memberRepository;
+
     @BeforeEach
     public void mockMvcSetUp() {
         this.mockMvc = MockMvcBuilders.webAppContextSetup(context)
                 .build();
+        memberRepository.deleteAll();
     }
+
     @AfterEach
     public void cleanUp() {
         memberRepository.deleteAll();
