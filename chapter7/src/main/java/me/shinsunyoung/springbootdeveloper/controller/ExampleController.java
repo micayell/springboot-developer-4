@@ -11,6 +11,7 @@ import java.util.List;
 
 @Controller
 public class ExampleController {
+
     @GetMapping("/thymeleaf/example")
     public String thymeleafExample(Model model) {
         Person examplePerson = new Person();
