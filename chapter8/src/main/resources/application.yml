@@ -13,4 +13,11 @@ spring:
       enabled: true
   ai:
     openai:
-      api-key: ...
+      api-key: ollama
+      base-url: http://localhost:11434/v1
+      chat:
+        options:
+          model: qwen2.5:3b
+
+app:
+  upload-dir: chapter8/upload

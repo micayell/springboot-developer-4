@@ -11,7 +11,6 @@ if (imageUpload) {
     imageUpload.addEventListener('change', async (event) => {
         const file = event.target.files[0];
         if (!file) return;
-
         if (!file.type.startsWith('image/')) {
             alert('이미지 파일만 업로드 가능합니다.');
             return;
@@ -234,7 +233,9 @@ if (getSuggestionButton) {
 const suggestionContent = document.getElementById('ai-suggestion-content');
 if (suggestionContent) {
     suggestionContent.addEventListener('click', function(e) {
+
         const suggestionItem = e.target.closest('.suggestion-item');
+
         if (suggestionItem) {
             const suggestion = suggestionItem.getAttribute('data-suggestion');
             const contentTextarea = document.getElementById('content');

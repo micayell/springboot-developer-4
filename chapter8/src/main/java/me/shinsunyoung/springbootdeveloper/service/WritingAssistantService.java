@@ -2,6 +2,7 @@ package me.shinsunyoung.springbootdeveloper.service;
 
 import me.shinsunyoung.springbootdeveloper.dto.WritingSuggestionRequest;
 import me.shinsunyoung.springbootdeveloper.dto.WritingSuggestionsResponse;
+import org.jspecify.annotations.NonNull;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.ai.converter.BeanOutputConverter;
@@ -19,7 +20,7 @@ public class WritingAssistantService {
             new BeanOutputConverter<>(WritingSuggestionsResponse.class);
 
     public WritingAssistantService(
-            ChatClient.Builder chatClientBuilder,
+            ChatClient.@NonNull Builder chatClientBuilder,
             @Value("classpath:prompts/writing-assistant.st") Resource promptResource
     ) {
         this.chatClient = chatClientBuilder.build();

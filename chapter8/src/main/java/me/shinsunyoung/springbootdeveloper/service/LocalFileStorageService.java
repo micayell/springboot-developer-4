@@ -35,7 +35,7 @@ public class LocalFileStorageService implements FileStorageService {
             return new UploadResponse("/uploads/" + saved);
 
         } catch (IOException e) {
-            throw new RuntimeException();
+            throw new RuntimeException(e);
         }
     }
 }
